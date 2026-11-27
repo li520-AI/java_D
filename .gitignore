@@ -1,9 +1,9 @@
-target/
-node_modules/
-dist/
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
 .idea/
 *.iml
-logs/
-export/
+/logs/
+/export/
 db.properties
 .DS_Store
