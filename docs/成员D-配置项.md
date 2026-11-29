@@ -1,22 +1,22 @@
-# 成员D相关配置项
+# 成员D相关配置
 
-来源：主工程 `src/main/resources/db.properties.example`。代码中均使用 `@Value` 带默认值，未配置也能启动，但生产/演示建议显式配置。
+配置来自主工程的 `db.properties.example`。代码里用 `@Value` 都给了默认值，不配也能启动，演示或部署时最好写上。
 
-## 审计规则引擎
+## 审计规则
 
 ```properties
-# 定时扫描开关：单测/演示默认关闭，Web 部署可打开
+# 定时扫描，单测和演示默认关掉
 audit.scheduler.enabled=false
 audit.scheduler.cron=0 0/5 * * * ?
 
-# 白名单：这些账号的高频操作不告警
+# 白名单账号不参与高频告警
 audit.rule.whitelist=admin
 
-# 异常时段（夜间）
+# 夜间时段
 audit.rule.night.begin=00:00
 audit.rule.night.end=06:00
 
-# 规则开关与阈值
+# 各规则的开关和阈值
 audit.rule.highFreq.enable=true
 audit.rule.highFreq.threshold=20
 audit.rule.highDelete.enable=true
@@ -29,7 +29,7 @@ audit.rule.sensitive.enable=true
 audit.rule.night.enable=true
 ```
 
-## 异步导出
+## 导出任务
 
 ```properties
 export.dir=./export
@@ -41,4 +41,6 @@ export.max-rows=10000
 
 ## 日志归档
 
-`POST /api/v1/logs/archive` 的 `months` 参数控制归档多久之前的日志；归档只搬 `log_state IN (0,1,4)` 的已采集/已匹配/已闭环记录，未闭环告警不会丢失。详见 `service/LogArchiveService.java`。
+归档接口是 `POST /api/v1/logs/archive`，`months` 参数控制保留几个月。
+
+归档只搬 `log_state` 为 0、1、4 的记录，没闭环的告警不会被搬走。具体实现在 `service/LogArchiveService.java`。
